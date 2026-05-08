@@ -62,7 +62,7 @@ export function PaymentRequestsPage() {
     queryKey: ["admin", "paymentRequests", selected?.status ?? "all"],
     queryFn: async () =>
       (
-        await api.get("/admin/payment-requests", {
+        await api.get(`${import.meta.env.VITE_API_URL}/api/admin/payment-requests`, {
           params: selected?.status ? { status: selected.status } : undefined,
         })
       ).data,

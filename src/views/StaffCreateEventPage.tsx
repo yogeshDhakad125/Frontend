@@ -54,7 +54,7 @@ export function StaffCreateEventPage() {
         payload.teamLeaderEmail = teamLeaderEmail.trim().toLowerCase();
       }
 
-      const res = await api.post("/user/events", payload);
+      const res = await api.post(`${import.meta.env.VITE_API_URL}/api/user/events`, payload);
       return res.data;
     },
 

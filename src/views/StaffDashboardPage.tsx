@@ -7,7 +7,7 @@ export function StaffDashboardPage() {
 
   const { data, isLoading, error, isFetching } = useQuery({
     queryKey: ["user", "dashboard"],
-    queryFn: async () => (await api.get("/user/dashboard")).data,
+    queryFn: async () => (await api.get(`${import.meta.env.VITE_API_URL}/api/user/dashboard`)).data,
     retry: 1
   });
 

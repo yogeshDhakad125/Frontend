@@ -70,7 +70,7 @@ export function CreateEventModal({ open, onClose }: Props) {
       if (de) payload.directorEmail = de;
       if (te) payload.teamLeaderEmail = te;
 
-      return (await api.post("/admin/events", payload)).data;
+      return (await api.post(`${import.meta.env.VITE_API_URL}/api/admin/events`, payload)).data;
     },
     onSuccess: () => { qc.invalidateQueries({ queryKey: ["admin", "events"] }); resetForm(); onClose(); },
     onError: (err: unknown) => {

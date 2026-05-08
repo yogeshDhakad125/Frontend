@@ -20,7 +20,7 @@ export function EmployeeLoginPage() {
     setError(null);
     setLoading(true);
     try {
-      const res = await axios.post("/api/user/login", { email, password });
+      const res = await axios.post(`${import.meta.env.VITE_API_URL}/api/user/login`, { email, password });
       const u = res.data.user as {
         _id?: string;
         id?: string;

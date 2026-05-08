@@ -8,7 +8,7 @@ export default defineConfig({
     port: 5173,
     proxy: {
       "/api": {
-        target: "https://backend-2-mz4f.onrender.com",
+        target: "https://backend-41x3.onrender.com",
         changeOrigin: true,
         secure: true
       }

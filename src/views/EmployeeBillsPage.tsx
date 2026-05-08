@@ -47,7 +47,7 @@ export function EmployeeBillsPage() {
 
   const { data: evData } = useQuery({
     queryKey: ["events"],
-    queryFn: async () => (await api.get("/user/employee/events")).data
+    queryFn: async () => (await api.get(`${import.meta.env.VITE_API_URL}/api/user/employee/events`)).data
   });
 
   const { data: billData, isLoading } = useQuery({
@@ -85,9 +85,9 @@ export function EmployeeBillsPage() {
   const selectedEvent = events.find((e) => e._id === eventId) ?? null;
   const visibleBills = eventId
     ? bills.filter((b) => {
-        const billEvent = b.event as ({ _id?: string; activityName?: string } | null | undefined);
-        return String(billEvent?._id ?? "") === String(eventId);
-      })
+      const billEvent = b.event as ({ _id?: string; activityName?: string } | null | undefined);
+      return String(billEvent?._id ?? "") === String(eventId);
+    })
     : bills;
   const previewBill =
     visibleBills.find((b) => String(b._id) === String(previewBillId)) ?? visibleBills[0] ?? null;
@@ -224,7 +224,7 @@ export function EmployeeBillsPage() {
 
   return (
     <div style={{ padding: 28, maxWidth: 1100, margin: "auto" }}>
-      
+
       {/* HEADER */}
       <div style={{ display: "flex", justifyContent: "space-between" }}>
         <h1 style={{ fontSize: 26, fontWeight: 800 }}>Bills</h1>
@@ -264,7 +264,7 @@ export function EmployeeBillsPage() {
           </div>
 
           <div style={{ display: "grid", gap: 10, maxWidth: 480 }}>
-            
+
             <select
               className="input"
               value={eventId}
@@ -440,61 +440,61 @@ export function EmployeeBillsPage() {
                   );
                   return (
                     <>
-                <div style={{ fontWeight: 800 }}>
-                  {formatINR(Number(b.amount ?? 0))}
-                </div>
-                <div className="muted" style={{ fontSize: 12 }}>
-                  {String(b.paymentType ?? "full").toUpperCase()} · Paid by{" "}
-                  {String(b.paidBy === "own" ? "self" : b.paidBy ?? "company")}
-                </div>
-                {b.paymentType === "token" ? (
-                  <div className="muted" style={{ fontSize: 12 }}>
-                    Token: {formatINR(Number(b.tokenAmount ?? 0))}
-                  </div>
-                ) : null}
-                <div style={{ fontSize: 12 }}>
-                  {String(b.status ?? "")}
-                </div>
-                <div style={{ marginTop: 10, display: "flex", justifyContent: "flex-end" }}>
-                  <button
-                    className="btn primary"
-                    type="button"
-                    disabled={!canEdit}
-                    title={
-                      canEdit
-                        ? "Edit this bill"
-                        : "Only pending/review bills can be edited"
-                    }
-                    onClick={() => {
-                      if (!canEdit) {
-                        return;
-                      }
-                      const gross = Number(b.amount ?? 0);
-                      const g = Number(b.gstPercentage ?? 0);
-                      const base = g >= 0 ? gross / (1 + g / 100) : gross;
-                      setEditingBillId(String(b._id));
-                      setShowForm(true);
-                      setEntityName(String(b.entityName ?? ""));
-                      setParticulars(String(b.particulars ?? ""));
-                      setAmount(base > 0 ? base.toFixed(2) : "");
-                      setGstPercentage(String(g || 0));
-                      setPaymentType((b.paymentType ?? "full") as "full" | "token");
-                      setTokenAmount(
-                        b.paymentType === "token" ? String(Number(b.tokenAmount ?? 0)) : ""
-                      );
-                      setPaidBy(
-                        (b.paidBy === "self" || b.paidBy === "own" ? "self" : "company") as
-                          | "company"
-                          | "self"
-                      );
-                      setEventId(String(b.event?._id ?? ""));
-                      setExistingVoucherUrl(String(b.voucherUrl ?? ""));
-                      setBillImage(null);
-                    }}
-                  >
-                    Edit Bill
-                  </button>
-                </div>
+                      <div style={{ fontWeight: 800 }}>
+                        {formatINR(Number(b.amount ?? 0))}
+                      </div>
+                      <div className="muted" style={{ fontSize: 12 }}>
+                        {String(b.paymentType ?? "full").toUpperCase()} · Paid by{" "}
+                        {String(b.paidBy === "own" ? "self" : b.paidBy ?? "company")}
+                      </div>
+                      {b.paymentType === "token" ? (
+                        <div className="muted" style={{ fontSize: 12 }}>
+                          Token: {formatINR(Number(b.tokenAmount ?? 0))}
+                        </div>
+                      ) : null}
+                      <div style={{ fontSize: 12 }}>
+                        {String(b.status ?? "")}
+                      </div>
+                      <div style={{ marginTop: 10, display: "flex", justifyContent: "flex-end" }}>
+                        <button
+                          className="btn primary"
+                          type="button"
+                          disabled={!canEdit}
+                          title={
+                            canEdit
+                              ? "Edit this bill"
+                              : "Only pending/review bills can be edited"
+                          }
+                          onClick={() => {
+                            if (!canEdit) {
+                              return;
+                            }
+                            const gross = Number(b.amount ?? 0);
+                            const g = Number(b.gstPercentage ?? 0);
+                            const base = g >= 0 ? gross / (1 + g / 100) : gross;
+                            setEditingBillId(String(b._id));
+                            setShowForm(true);
+                            setEntityName(String(b.entityName ?? ""));
+                            setParticulars(String(b.particulars ?? ""));
+                            setAmount(base > 0 ? base.toFixed(2) : "");
+                            setGstPercentage(String(g || 0));
+                            setPaymentType((b.paymentType ?? "full") as "full" | "token");
+                            setTokenAmount(
+                              b.paymentType === "token" ? String(Number(b.tokenAmount ?? 0)) : ""
+                            );
+                            setPaidBy(
+                              (b.paidBy === "self" || b.paidBy === "own" ? "self" : "company") as
+                              | "company"
+                              | "self"
+                            );
+                            setEventId(String(b.event?._id ?? ""));
+                            setExistingVoucherUrl(String(b.voucherUrl ?? ""));
+                            setBillImage(null);
+                          }}
+                        >
+                          Edit Bill
+                        </button>
+                      </div>
                     </>
                   );
                 })()}

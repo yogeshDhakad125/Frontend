@@ -44,7 +44,7 @@ export function EmployeePaymentRequestsPage() {
 
   const { data: evData } = useQuery({
     queryKey: ["events"],
-    queryFn: async () => (await api.get("/user/employee/events")).data
+    queryFn: async () => (await api.get(`${import.meta.env.VITE_API_URL}/api/user/employee/events`)).data
   });
 
   const {
@@ -54,7 +54,7 @@ export function EmployeePaymentRequestsPage() {
   } = useQuery({
     queryKey: ["requests"],
     queryFn: async () =>
-      (await api.get("/user/employee/payment-requests")).data
+      (await api.get(`${import.meta.env.VITE_API_URL}/api/user/employee/payment-requests`)).data
   });
 
   const events = (evData?.events ?? []) as EventOption[];
@@ -72,7 +72,7 @@ export function EmployeePaymentRequestsPage() {
         throw new Error("All fields are required");
       }
 
-      await api.post("/user/employee/payment-requests", {
+      await api.post(`${import.meta.env.VITE_API_URL}/api/user/employee/payment-requests`, {
         title,
         amount: Number(amount),
         event: eventId,

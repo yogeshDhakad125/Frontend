@@ -132,7 +132,7 @@ export default function ViewBillPage() {
 
     try {
       const { data } =
-        await api.get<ApiEventBillsResponse>(`/bills/${eventId}`);
+        await api.get<ApiEventBillsResponse>(`${import.meta.env.VITE_API_URL}/api/bills/${eventId}`);
 
       const metaMap = new Map<string, any>();
 

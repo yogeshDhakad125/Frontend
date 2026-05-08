@@ -19,7 +19,7 @@ export function StaffLoginPage() {
     setError(null);
     setLoading(true);
     try {
-      const res = await axios.post("/api/user/login", { email, password });
+      const res = await axios.post(`${import.meta.env.VITE_API_URL}/api/user/login`, { email, password });
       const u = res.data.user as {
         _id?: string;
         id?: string;
@@ -51,9 +51,9 @@ export function StaffLoginPage() {
     } catch (err: unknown) {
       const msg =
         err &&
-        typeof err === "object" &&
-        "response" in err &&
-        typeof (err as { response?: { data?: { message?: string } } }).response?.data?.message ===
+          typeof err === "object" &&
+          "response" in err &&
+          typeof (err as { response?: { data?: { message?: string } } }).response?.data?.message ===
           "string"
           ? (err as { response: { data: { message: string } } }).response.data.message
           : "Login failed";
@@ -66,7 +66,7 @@ export function StaffLoginPage() {
   return (
     <div className="authPage">
       <div className="authContainer">
-  
+
         {/* LEFT SIDE */}
         <div className="authLeft">
           <h1>
@@ -75,21 +75,21 @@ export function StaffLoginPage() {
           <p>
             Manage events, assign employees, and track progress as a Director or Team Leader.
           </p>
-  
+
           <div className="roleBadge staff">
             Director / Team Leader
           </div>
         </div>
-  
+
         {/* RIGHT SIDE */}
         <div className="authCard">
           <div className="authHeader">
             <h2>Staff Login</h2>
             <p>Sign in to your staff account</p>
           </div>
-  
+
           <form onSubmit={onSubmit} className="authForm">
-  
+
             <div className="formGroup">
               <label>Email</label>
               <input
@@ -101,7 +101,7 @@ export function StaffLoginPage() {
                 required
               />
             </div>
-  
+
             <div className="formGroup">
               <label>Password</label>
               <input
@@ -113,28 +113,28 @@ export function StaffLoginPage() {
                 required
               />
             </div>
-  
+
             {registered && (
               <div className="successBox">
                 Account created. You can now log in.
               </div>
             )}
-  
+
             {error && <div className="errorBox">{error}</div>}
-  
+
             <button className="btnModern staffBtn" disabled={loading} type="submit">
               {loading ? "Signing in..." : "Sign in"}
             </button>
-  
+
             <div className="authLinks">
               <Link to="/">← Back</Link>
               <Link to="/staff/register">Register</Link>
             </div>
-  
+
             <div className="switchRole">
               Admin? <Link to="/login">Admin login</Link>
             </div>
-  
+
           </form>
         </div>
       </div>

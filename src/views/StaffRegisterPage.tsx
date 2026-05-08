@@ -25,7 +25,7 @@ export function StaffRegisterPage() {
     }
     setLoading(true);
     try {
-      await axios.post("/api/user/register", {
+      await axios.post(`${import.meta.env.VITE_API_URL}/api/user/register`, {
         name,
         email,
         password,
@@ -35,9 +35,9 @@ export function StaffRegisterPage() {
     } catch (err: unknown) {
       const msg =
         err &&
-        typeof err === "object" &&
-        "response" in err &&
-        typeof (err as { response?: { data?: { message?: string } } }).response?.data?.message ===
+          typeof err === "object" &&
+          "response" in err &&
+          typeof (err as { response?: { data?: { message?: string } } }).response?.data?.message ===
           "string"
           ? (err as { response: { data: { message: string } } }).response.data.message
           : "Registration failed";
@@ -50,7 +50,7 @@ export function StaffRegisterPage() {
   return (
     <div className="authPage">
       <div className="authContainer">
-  
+
         {/* LEFT SIDE */}
         <div className="authLeft">
           <h1>
@@ -59,21 +59,21 @@ export function StaffRegisterPage() {
           <p>
             Register as a Director or Team Leader to manage events and coordinate teams.
           </p>
-  
+
           <div className="roleBadge staff">
             Staff Access
           </div>
         </div>
-  
+
         {/* RIGHT SIDE */}
         <div className="authCard">
           <div className="authHeader">
             <h2>Staff Register</h2>
             <p>Create your staff account</p>
           </div>
-  
+
           <form onSubmit={onSubmit} className="authForm">
-  
+
             <div className="formGroup">
               <label>Full name</label>
               <input
@@ -84,7 +84,7 @@ export function StaffRegisterPage() {
                 required
               />
             </div>
-  
+
             <div className="formGroup">
               <label>Email</label>
               <input
@@ -96,7 +96,7 @@ export function StaffRegisterPage() {
                 required
               />
             </div>
-  
+
             <div className="formGroup">
               <label>Role</label>
               <select
@@ -108,7 +108,7 @@ export function StaffRegisterPage() {
                 <option value="director">Director</option>
               </select>
             </div>
-  
+
             <div className="formGroup">
               <label>Password</label>
               <input
@@ -120,7 +120,7 @@ export function StaffRegisterPage() {
                 required
               />
             </div>
-  
+
             <div className="formGroup">
               <label>Confirm password</label>
               <input
@@ -132,22 +132,22 @@ export function StaffRegisterPage() {
                 required
               />
             </div>
-  
+
             <div className="infoBox">
               Directors can create events. Team Leaders manage assigned teams and employees.
             </div>
-  
+
             {error && <div className="errorBox">{error}</div>}
-  
+
             <button className="btnModern staffBtn" disabled={loading} type="submit">
               {loading ? "Creating account..." : "Create account"}
             </button>
-  
+
             <div className="authLinks">
               <Link to="/">← Back</Link>
               <Link to="/staff/login">Login</Link>
             </div>
-  
+
           </form>
         </div>
       </div>

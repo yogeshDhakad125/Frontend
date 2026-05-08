@@ -27,7 +27,7 @@ export function PermissionsPage() {
   const api = useAuthedApi();
   const { data, isLoading } = useQuery<PermissionsMatrixResponse>({
     queryKey: ["admin", "permissionsMatrix"],
-    queryFn: async () => (await api.get("/admin/permissions/matrix")).data
+    queryFn: async () => (await api.get(`${import.meta.env.VITE_API_URL}/api/admin/permissions/matrix`)).data
   });
 
   return (

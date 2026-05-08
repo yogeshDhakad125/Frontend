@@ -29,7 +29,7 @@ export function StaffEventsPage() {
 
   const { data, isLoading } = useQuery({
     queryKey: ["user", "events", "assigned"],
-    queryFn: async () => (await api.get("/user/events/assigned")).data
+    queryFn: async () => (await api.get(`${import.meta.env.VITE_API_URL}/api/user/events/assigned`)).data
   });
 
   const events = (data?.events ?? []) as Ev[];

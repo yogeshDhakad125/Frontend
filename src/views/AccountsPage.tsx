@@ -39,7 +39,7 @@ export function AccountsPage() {
   const api = useAuthedApi();
   const { data, isLoading } = useQuery<AccountsOverviewResponse>({
     queryKey: ["admin", "accountsOverview"],
-    queryFn: async () => (await api.get("/admin/accounts/overview")).data
+    queryFn: async () => (await api.get(`${import.meta.env.VITE_API_URL}/api/admin/accounts/overview`)).data
   });
 
   return (

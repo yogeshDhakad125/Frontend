@@ -24,7 +24,7 @@ export function EmployeeRegisterPage() {
     }
     setLoading(true);
     try {
-      await axios.post("/api/user/register", {
+      await axios.post(`${import.meta.env.VITE_API_URL}/api/user/register`, {
         name,
         email,
         password,
@@ -34,9 +34,9 @@ export function EmployeeRegisterPage() {
     } catch (err: unknown) {
       const msg =
         err &&
-        typeof err === "object" &&
-        "response" in err &&
-        typeof (err as { response?: { data?: { message?: string } } }).response?.data?.message ===
+          typeof err === "object" &&
+          "response" in err &&
+          typeof (err as { response?: { data?: { message?: string } } }).response?.data?.message ===
           "string"
           ? (err as { response: { data: { message: string } } }).response.data.message
           : "Registration failed";
@@ -49,7 +49,7 @@ export function EmployeeRegisterPage() {
   return (
     <div className="authPage">
       <div className="authContainer">
-  
+
         {/* LEFT SIDE */}
         <div className="authLeft">
           <h1>
@@ -58,21 +58,21 @@ export function EmployeeRegisterPage() {
           <p>
             Create your account to upload bills, submit vouchers, and track approvals.
           </p>
-  
+
           <div className="roleBadge employee">
             Employee Access
           </div>
         </div>
-  
+
         {/* RIGHT SIDE */}
         <div className="authCard">
           <div className="authHeader">
             <h2>Employee Register</h2>
             <p>Create your employee account</p>
           </div>
-  
+
           <form onSubmit={onSubmit} className="authForm">
-  
+
             <div className="formGroup">
               <label>Full name</label>
               <input
@@ -83,7 +83,7 @@ export function EmployeeRegisterPage() {
                 required
               />
             </div>
-  
+
             <div className="formGroup">
               <label>Email</label>
               <input
@@ -95,7 +95,7 @@ export function EmployeeRegisterPage() {
                 required
               />
             </div>
-  
+
             <div className="formGroup">
               <label>Password</label>
               <input
@@ -107,7 +107,7 @@ export function EmployeeRegisterPage() {
                 required
               />
             </div>
-  
+
             <div className="formGroup">
               <label>Confirm password</label>
               <input
@@ -119,22 +119,22 @@ export function EmployeeRegisterPage() {
                 required
               />
             </div>
-  
+
             <div className="infoBox">
               You must be assigned to an event by your team leader before submitting bills.
             </div>
-  
+
             {error && <div className="errorBox">{error}</div>}
-  
+
             <button className="btnModern employeeBtn" disabled={loading} type="submit">
               {loading ? "Creating account..." : "Create account"}
             </button>
-  
+
             <div className="authLinks">
               <Link to="/">← Back</Link>
               <Link to="/employee/login">Login</Link>
             </div>
-  
+
           </form>
         </div>
       </div>

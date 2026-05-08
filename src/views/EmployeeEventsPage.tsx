@@ -32,7 +32,7 @@ export function EmployeeEventsPage() {
 
   const { data, isLoading } = useQuery({
     queryKey: ["user", "employee", "events"],
-    queryFn: async () => (await api.get("/user/employee/events")).data
+    queryFn: async () => (await api.get(`${import.meta.env.VITE_API_URL}/api/user/employee/events`)).data
   });
 
   const events = (data?.events ?? []) as EmployeeEvent[];

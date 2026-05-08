@@ -46,7 +46,7 @@ export function DashboardPage() {
   const api = useAuthedApi();
   const { data, isLoading, error } = useQuery<DashboardOverviewResponse>({
     queryKey: ["admin", "dashboard", "overview"],
-    queryFn: async () => (await api.get("/admin/dashboard/overview")).data,
+    queryFn: async () => (await api.get(`${import.meta.env.VITE_API_URL}/api/admin/dashboard/overview`)).data,
   });
 
   const stats = [
